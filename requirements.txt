@@ -1,0 +1,6 @@
+numpy>=2
+opencv-python-headless>=4.10
+onnxruntime>=1.18
+scikit-learn>=1.5
+matplotlib>=3.9
+playwright>=1.45  # report PDF only

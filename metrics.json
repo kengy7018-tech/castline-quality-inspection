@@ -1,0 +1,564 @@
+{
+  "models": {
+    "Background corners only (shortcut probe)": {
+      "threshold": 0.12,
+      "tp": 117,
+      "fp": 78,
+      "fn": 0,
+      "tn": 0,
+      "accuracy": 0.6,
+      "recall": 1.0,
+      "precision": 0.6,
+      "specificity": 0.0,
+      "f1": 0.7499999999999999,
+      "roc_auc": 0.854043392504931,
+      "pr_auc": 0.9076515490580757,
+      "n": 195
+    },
+    "24x24 pixels + logistic regression": {
+      "threshold": 0.15000000000000002,
+      "tp": 117,
+      "fp": 73,
+      "fn": 0,
+      "tn": 5,
+      "accuracy": 0.6256410256410256,
+      "recall": 1.0,
+      "precision": 0.6157894736842106,
+      "specificity": 0.0641025641025641,
+      "f1": 0.7622149837133552,
+      "roc_auc": 0.9025860179706333,
+      "pr_auc": 0.9486398809384708,
+      "n": 195
+    },
+    "MobileNetV2 frozen + linear head": {
+      "threshold": 0.17,
+      "tp": 117,
+      "fp": 2,
+      "fn": 0,
+      "tn": 76,
+      "accuracy": 0.9897435897435898,
+      "recall": 1.0,
+      "precision": 0.9831932773109243,
+      "specificity": 0.9743589743589743,
+      "f1": 0.9915254237288135,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "n": 195
+    },
+    "MobileNetV2 fine-tuned (deployed)": {
+      "threshold": 0.23,
+      "tp": 117,
+      "fp": 0,
+      "fn": 0,
+      "tn": 78,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 0.9999999999999998,
+      "n": 195
+    }
+  },
+  "onnx_vs_training_max_diff": 3.427267074584961e-07,
+  "test": {
+    "threshold": 0.23,
+    "tp": 117,
+    "fp": 0,
+    "fn": 0,
+    "tn": 78,
+    "accuracy": 1.0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "n": 195,
+    "recall_ci95": [
+      0.9682096231761248,
+      1.0
+    ],
+    "specificity_ci95": [
+      0.9530605462258804,
+      1.0
+    ],
+    "accuracy_ci95": [
+      0.9806800991341854,
+      1.0
+    ]
+  },
+  "val": {
+    "threshold": 0.23,
+    "tp": 117,
+    "fp": 0,
+    "fn": 0,
+    "tn": 78,
+    "accuracy": 1.0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "n": 195
+  },
+  "review_band": {
+    "band": [
+      0.2,
+      0.8
+    ],
+    "sent_to_human": 1,
+    "automatic": {
+      "threshold": 0.23,
+      "tp": 116,
+      "fp": 0,
+      "fn": 0,
+      "tn": 78,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0
+    }
+  },
+  "slices": {
+    "darker background": {
+      "threshold": 0.23,
+      "tp": 92,
+      "fp": 0,
+      "fn": 0,
+      "tn": 9,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "n": 101,
+      "defective": 92
+    },
+    "lighter background": {
+      "threshold": 0.23,
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "tn": 69,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "n": 94,
+      "defective": 25
+    }
+  },
+  "train_median_background_by_class": {
+    "ok": 204.0,
+    "defective": 160.0
+  },
+  "robustness": {
+    "clean": {
+      "threshold": 0.23,
+      "tp": 117,
+      "fp": 0,
+      "fn": 0,
+      "tn": 78,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0
+    },
+    "rotate 37\u00b0": {
+      "threshold": 0.23,
+      "tp": 117,
+      "fp": 0,
+      "fn": 0,
+      "tn": 78,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0
+    },
+    "brightness +50": {
+      "threshold": 0.23,
+      "tp": 117,
+      "fp": 2,
+      "fn": 0,
+      "tn": 76,
+      "accuracy": 0.9897435897435898,
+      "recall": 1.0,
+      "precision": 0.9831932773109243,
+      "specificity": 0.9743589743589743,
+      "f1": 0.9915254237288135
+    },
+    "brightness -50": {
+      "threshold": 0.23,
+      "tp": 117,
+      "fp": 10,
+      "fn": 0,
+      "tn": 68,
+      "accuracy": 0.9487179487179487,
+      "recall": 1.0,
+      "precision": 0.9212598425196851,
+      "specificity": 0.8717948717948718,
+      "f1": 0.9590163934426229
+    },
+    "low contrast x0.5": {
+      "threshold": 0.23,
+      "tp": 114,
+      "fp": 2,
+      "fn": 3,
+      "tn": 76,
+      "accuracy": 0.9743589743589743,
+      "recall": 0.9743589743589743,
+      "precision": 0.9827586206896551,
+      "specificity": 0.9743589743589743,
+      "f1": 0.9785407725321887
+    },
+    "blur \u03c3=1.5": {
+      "threshold": 0.23,
+      "tp": 116,
+      "fp": 7,
+      "fn": 1,
+      "tn": 71,
+      "accuracy": 0.958974358974359,
+      "recall": 0.9914529914529915,
+      "precision": 0.943089430894309,
+      "specificity": 0.9102564102564102,
+      "f1": 0.9666666666666667
+    },
+    "blur \u03c3=3": {
+      "threshold": 0.23,
+      "tp": 114,
+      "fp": 17,
+      "fn": 3,
+      "tn": 61,
+      "accuracy": 0.8974358974358975,
+      "recall": 0.9743589743589743,
+      "precision": 0.8702290076335878,
+      "specificity": 0.782051282051282,
+      "f1": 0.9193548387096775
+    },
+    "noise \u03c3=15": {
+      "threshold": 0.23,
+      "tp": 113,
+      "fp": 8,
+      "fn": 4,
+      "tn": 70,
+      "accuracy": 0.9384615384615385,
+      "recall": 0.9658119658119658,
+      "precision": 0.9338842975206612,
+      "specificity": 0.8974358974358975,
+      "f1": 0.9495798319327732
+    },
+    "half resolution": {
+      "threshold": 0.23,
+      "tp": 117,
+      "fp": 1,
+      "fn": 0,
+      "tn": 77,
+      "accuracy": 0.9948717948717949,
+      "recall": 1.0,
+      "precision": 0.9915254237288136,
+      "specificity": 0.9871794871794872,
+      "f1": 0.9957446808510638
+    },
+    "shift 12%": {
+      "threshold": 0.23,
+      "tp": 117,
+      "fp": 3,
+      "fn": 0,
+      "tn": 75,
+      "accuracy": 0.9846153846153847,
+      "recall": 1.0,
+      "precision": 0.975,
+      "specificity": 0.9615384615384616,
+      "f1": 0.9873417721518987
+    },
+    "background flattened": {
+      "threshold": 0.23,
+      "tp": 116,
+      "fp": 6,
+      "fn": 1,
+      "tn": 72,
+      "accuracy": 0.9641025641025641,
+      "recall": 0.9914529914529915,
+      "precision": 0.9508196721311475,
+      "specificity": 0.9230769230769231,
+      "f1": 0.9707112970711297
+    }
+  },
+  "guard": {
+    "min_similarity": 0.6703441143035889,
+    "test_parts_wrongly_flagged": 0,
+    "rejected": {
+      "random noise": true,
+      "horizontal gradient": true,
+      "checkerboard": true,
+      "photo of a cat": true
+    }
+  },
+  "latency_ms": {
+    "median": 8.94312150001042,
+    "p95": 9.8777928999084
+  },
+  "dissimilar_subsets": {
+    "0.9": {
+      "n": 43,
+      "accuracy": 1.0
+    },
+    "0.95": {
+      "n": 136,
+      "accuracy": 1.0
+    }
+  },
+  "error_cases": [
+    {
+      "source": "test, frozen-backbone model",
+      "file": "cast_ok_0_5150.jpeg",
+      "truth": "ok",
+      "probability": 0.20525863766670227,
+      "threshold": 0.17,
+      "type": "false alarm",
+      "background": 230.5
+    },
+    {
+      "source": "test, frozen-backbone model",
+      "file": "cast_ok_0_6449.jpeg",
+      "truth": "ok",
+      "probability": 0.2174968421459198,
+      "threshold": 0.17,
+      "type": "false alarm",
+      "background": 239.0
+    },
+    {
+      "source": "stress: brightness +50",
+      "file": "cast_ok_0_850.jpeg",
+      "truth": "ok",
+      "probability": 0.6264274716377258,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 213.0
+    },
+    {
+      "source": "stress: brightness +50",
+      "file": "cast_ok_0_6449.jpeg",
+      "truth": "ok",
+      "probability": 0.5405352711677551,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 239.0
+    },
+    {
+      "source": "stress: brightness -50",
+      "file": "cast_ok_0_8540.jpeg",
+      "truth": "ok",
+      "probability": 0.8555842638015747,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 175.5
+    },
+    {
+      "source": "stress: brightness -50",
+      "file": "cast_ok_0_3106.jpeg",
+      "truth": "ok",
+      "probability": 0.7869890928268433,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 188.5
+    },
+    {
+      "source": "stress: low contrast x0.5",
+      "file": "cast_def_0_4129.jpeg",
+      "truth": "defective",
+      "probability": 0.011246174573898315,
+      "threshold": 0.23,
+      "type": "missed defect",
+      "background": 228.0
+    },
+    {
+      "source": "stress: low contrast x0.5",
+      "file": "cast_def_0_1609.jpeg",
+      "truth": "defective",
+      "probability": 0.06713074445724487,
+      "threshold": 0.23,
+      "type": "missed defect",
+      "background": 210.0
+    },
+    {
+      "source": "stress: low contrast x0.5",
+      "file": "cast_ok_0_3868.jpeg",
+      "truth": "ok",
+      "probability": 0.473154753446579,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 178.5
+    },
+    {
+      "source": "stress: low contrast x0.5",
+      "file": "cast_ok_0_5077.jpeg",
+      "truth": "ok",
+      "probability": 0.30592459440231323,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 177.0
+    },
+    {
+      "source": "stress: blur \u03c3=1.5",
+      "file": "cast_def_0_2798.jpeg",
+      "truth": "defective",
+      "probability": 0.2253412902355194,
+      "threshold": 0.23,
+      "type": "missed defect",
+      "background": 228.0
+    },
+    {
+      "source": "stress: blur \u03c3=1.5",
+      "file": "cast_ok_0_2060.jpeg",
+      "truth": "ok",
+      "probability": 0.6363836526870728,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 158.0
+    },
+    {
+      "source": "stress: blur \u03c3=1.5",
+      "file": "cast_ok_0_3106.jpeg",
+      "truth": "ok",
+      "probability": 0.3640526533126831,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 188.5
+    },
+    {
+      "source": "stress: blur \u03c3=3",
+      "file": "cast_def_0_5273.jpeg",
+      "truth": "defective",
+      "probability": 0.13283509016036987,
+      "threshold": 0.23,
+      "type": "missed defect",
+      "background": 227.0
+    },
+    {
+      "source": "stress: blur \u03c3=3",
+      "file": "cast_def_0_4129.jpeg",
+      "truth": "defective",
+      "probability": 0.15003496408462524,
+      "threshold": 0.23,
+      "type": "missed defect",
+      "background": 228.0
+    },
+    {
+      "source": "stress: blur \u03c3=3",
+      "file": "cast_ok_0_4413.jpeg",
+      "truth": "ok",
+      "probability": 0.9738811254501343,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 163.0
+    },
+    {
+      "source": "stress: blur \u03c3=3",
+      "file": "cast_ok_0_2060.jpeg",
+      "truth": "ok",
+      "probability": 0.9528147578239441,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 158.0
+    },
+    {
+      "source": "stress: noise \u03c3=15",
+      "file": "cast_def_0_4590.jpeg",
+      "truth": "defective",
+      "probability": 0.09943851828575134,
+      "threshold": 0.23,
+      "type": "missed defect",
+      "background": 178.0
+    },
+    {
+      "source": "stress: noise \u03c3=15",
+      "file": "cast_def_0_7923.jpeg",
+      "truth": "defective",
+      "probability": 0.10767343640327454,
+      "threshold": 0.23,
+      "type": "missed defect",
+      "background": 164.0
+    },
+    {
+      "source": "stress: noise \u03c3=15",
+      "file": "cast_ok_0_850.jpeg",
+      "truth": "ok",
+      "probability": 0.8293391466140747,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 213.0
+    },
+    {
+      "source": "stress: noise \u03c3=15",
+      "file": "cast_ok_0_833.jpeg",
+      "truth": "ok",
+      "probability": 0.7584164142608643,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 215.0
+    },
+    {
+      "source": "stress: half resolution",
+      "file": "cast_ok_0_2060.jpeg",
+      "truth": "ok",
+      "probability": 0.3135572671890259,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 158.0
+    },
+    {
+      "source": "stress: shift 12%",
+      "file": "cast_ok_0_6250.jpeg",
+      "truth": "ok",
+      "probability": 0.4233021140098572,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 176.5
+    },
+    {
+      "source": "stress: shift 12%",
+      "file": "cast_ok_0_850.jpeg",
+      "truth": "ok",
+      "probability": 0.3377227783203125,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 213.0
+    },
+    {
+      "source": "stress: background flattened",
+      "file": "cast_def_0_9540.jpeg",
+      "truth": "defective",
+      "probability": 0.011931240558624268,
+      "threshold": 0.23,
+      "type": "missed defect",
+      "background": 234.0
+    },
+    {
+      "source": "stress: background flattened",
+      "file": "cast_ok_0_1723.jpeg",
+      "truth": "ok",
+      "probability": 0.6774516701698303,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 194.0
+    },
+    {
+      "source": "stress: background flattened",
+      "file": "cast_ok_0_3106.jpeg",
+      "truth": "ok",
+      "probability": 0.6381753087043762,
+      "threshold": 0.23,
+      "type": "false alarm",
+      "background": 188.5
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CastLine Quality Inspection</title>
+<meta name="claude:search" content="An interactive casting defect inspection console. A transfer-learned neural network runs in the browser to sort pump impeller photos into acceptable or defective, with a conveyor simulation, heatmaps, stress tests, a threshold tuner, error gallery and model report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="lamp" id="lamp"></span><div><h1>CASTLINE</h1><p>Pump impeller quality inspection</p></div></div>
+  <nav role="tablist">
+    <button data-tab="line" class="on">Line</button>
+    <button data-tab="bench">Inspect bench</button>
+    <button data-tab="threshold">Threshold studio</button>
+    <button data-tab="errors">Error lab</button>
+    <button data-tab="report">Report</button>
+  </nav>
+  <div class="status" id="status">Loading model…</div>
+</header>
+
+<main>
+<section id="line" class="tab on">
+  <div class="stage">
+    <div class="camera"><div class="cam-body">CAM 01</div><div class="beam" id="beam"></div></div>
+    <div class="belt" id="belt"></div>
+    <div class="verdict" id="verdict">Press start to run the line</div>
+  </div>
+  <div class="controls">
+    <button class="primary" id="run">Start line</button>
+    <button id="step">Inspect one</button>
+    <label>Belt speed <input type="range" id="speed" min="1" max="4" step="1" value="2"></label>
+    <button id="reset">Reset counts</button>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b id="cInspected">0</b><span>inspected</span></div>
+    <div class="tile ok"><b id="cOk">0</b><span>accepted bin</span></div>
+    <div class="tile bad"><b id="cBad">0</b><span>reject bin</span></div>
+    <div class="tile warn"><b id="cRev">0</b><span>human review</span></div>
+    <div class="tile"><b id="cAgree">–</b><span>match true label</span></div>
+    <div class="tile"><b id="cMs">–</b><span>ms per part, this device</span></div>
+  </div>
+  <h2>Inspection log</h2>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Image file</th><th>P(defect)</th><th>Decision</th><th>True label</th></tr></thead><tbody id="log"><tr><td colspan="5" class="muted">Nothing inspected yet.</td></tr></tbody></table></div>
+  <p class="muted">Parts are drawn at random from the 195 held-out test photos. The network never saw them in training.</p>
+</section>
+
+<section id="bench" class="tab">
+  <div class="bench">
+    <div>
+      <div class="view"><canvas id="view" width="448" height="448"></canvas></div>
+      <label class="row">Heatmap <input type="range" id="heat" min="0" max="100" value="60"></label>
+      <div class="controls">
+        <button data-pick="0">Random good part</button>
+        <button data-pick="1">Random defective part</button>
+        <label class="filebtn">Upload a photo<input type="file" id="file" accept="image/*"></label>
+      </div>
+      <div class="drop" id="drop">or drop an image here. It stays on your device.</div>
+    </div>
+    <div>
+      <div class="decision" id="decision">–</div>
+      <div class="meter"><i id="fill"></i><em id="mark"></em></div>
+      <p class="mono" id="detail"></p>
+      <h2>Stress lab</h2>
+      <p class="muted">Simulate factory conditions and watch the decision change.</p>
+      <div class="sliders">
+        <label>Brightness <input type="range" data-s="bright" min="-90" max="90" value="0"><output></output></label>
+        <label>Contrast <input type="range" data-s="contrast" min="25" max="175" value="100"><output></output></label>
+        <label>Blur <input type="range" data-s="blur" min="0" max="50" value="0"><output></output></label>
+        <label>Noise <input type="range" data-s="noise" min="0" max="40" value="0"><output></output></label>
+        <label>Rotation <input type="range" data-s="rot" min="0" max="359" value="0"><output></output></label>
+      </div>
+      <button id="clear">Reset conditions</button>
+      <p class="muted">The heatmap shows which 7×7 image regions pushed the score towards “defective”. It is coarse and can point at background: use it as a hint, not as a defect locator.</p>
+    </div>
+  </div>
+</section>
+
+<section id="threshold" class="tab">
+  <h2>Where should the reject line be?</h2>
+  <p class="muted">Each bar counts test parts by their score. Drag the slider. The shipped threshold was chosen on validation data, never on this test set.</p>
+  <canvas id="hist" width="1100" height="320"></canvas>
+  <label class="row">Threshold <input type="range" id="thr" min="1" max="99" value="23"><output id="thrOut"></output></label>
+  <div class="split">
+    <div><h3>Confusion matrix (test set)</h3><div class="cm" id="cm"></div></div>
+    <div>
+      <h3>Cost on your line</h3>
+      <label class="row">Defect rate <input type="range" id="rate" min="1" max="50" value="5"><output id="rateOut"></output></label>
+      <label class="row">A missed defect costs <input type="range" id="miss" min="1" max="100" value="10"><output id="missOut"></output></label>
+      <div class="bigcost" id="cost"></div>
+      <p class="muted">Unit: the cost of scrapping or re-checking one good part. Rates come from 195 photos, so treat small differences as noise.</p>
+    </div>
+  </div>
+</section>
+
+<section id="errors" class="tab">
+  <h2>Where the system gets it wrong</h2>
+  <p id="errIntro" class="muted"></p>
+  <div class="controls" id="filters"></div>
+  <div class="gallery" id="gallery"></div>
+  <h3>What the errors have in common</h3>
+  <ul class="notes">
+    <li><b>Lighting.</b> Dimming good parts by 50 grey levels causes the most false alarms. Defective parts were often photographed on darker backgrounds, and the model has partly picked that up.</li>
+    <li><b>Low contrast, blur and noise</b> erase small nicks and pinholes, so defects slip through. These are the dangerous errors.</li>
+    <li><b>The frozen backbone</b> flags a few good parts just above its threshold. Fine-tuning the last block removes those on this test set.</li>
+  </ul>
+</section>
+
+<section id="report" class="tab"><div id="reportBody"></div></section>
+<p class="muted">Photos: “Casting product image data for quality inspection” by Ravirajsinh Dabhi (Kaggle), CC BY-NC-ND 4.0, resized for display. Backbone: MobileNetV2 weights by Shicai Yang, BSD-3.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

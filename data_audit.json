@@ -1,0 +1,26 @@
+{
+  "images": 1300,
+  "ok": 519,
+  "defective": 781,
+  "exact_duplicates": 0,
+  "groups": 1257,
+  "images_in_multi_photo_groups": 82,
+  "mixed_label_groups": 0,
+  "max_similarity_across_splits": 0.9799331426620483,
+  "split": {
+    "train": {
+      "ok": 363,
+      "defective": 547
+    },
+    "val": {
+      "ok": 78,
+      "defective": 117
+    },
+    "test": {
+      "ok": 78,
+      "defective": 117
+    }
+  },
+  "naive_random_split_test_with_train_twin": 5,
+  "naive_random_split_test_size": 195
+}

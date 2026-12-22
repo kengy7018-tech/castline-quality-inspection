@@ -1,0 +1,15 @@
+{
+  "threshold": 0.23,
+  "size": 224,
+  "mean_bgr": [
+    103.94,
+    116.78,
+    123.68
+  ],
+  "scale": 0.017,
+  "classes": [
+    "ok",
+    "defective"
+  ],
+  "backbone": "MobileNetV2 (ImageNet)"
+}

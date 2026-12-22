@@ -1,0 +1,6 @@
+/data/
+/work/
+__pycache__/
+*.pyc
+/app/data/*.bin
+/models/tail_params.npz
